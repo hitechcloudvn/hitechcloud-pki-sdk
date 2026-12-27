@@ -34,7 +34,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 | Language | Install |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-pki-sdk/releases/download/v0.1.0/hitechcloud-pki-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-pki @ git+https://github.com/hitechcloudvn/hitechcloud-pki-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-pki @ git+https://github.com/hitechcloudvn/hitechcloud-pki-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-pki-sdk/go@v0.1.0` |
 | PHP 8.1+ | add `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-pki-sdk"}` to `repositories`, then `composer require hitechcloud/pki-sdk:^0.1` |
 | Java 17+ | download `hitechcloud-pki-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-pki:0.1.0` once published) |
