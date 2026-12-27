@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Private PKI — Public Repository. Async (Toki
 
 ```toml
 [dependencies]
-hitechcloud-pki = { git = "https://github.com/hitechcloudvn/hitechcloud-pki-sdk" }
+hitechcloud-pki = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
