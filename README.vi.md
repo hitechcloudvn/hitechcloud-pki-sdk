@@ -32,7 +32,7 @@ Gói được build và đính kèm trong từng [GitHub release](https://github
 | Ngôn ngữ | Cài đặt |
 |---|---|
 | TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-pki-sdk/releases/download/v0.1.0/hitechcloud-pki-0.1.0.tgz` |
-| Python 3.9+ | `pip install "hitechcloud-pki @ git+https://github.com/hitechcloudvn/hitechcloud-pki-sdk@v0.1.0#subdirectory=python"` |
+| Python 3.10+ | `pip install "hitechcloud-pki @ git+https://github.com/hitechcloudvn/hitechcloud-pki-sdk@v0.1.0#subdirectory=python"` |
 | Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-pki-sdk/go@v0.1.0` |
 | PHP 8.1+ | thêm `{"type": "vcs", "url": "https://github.com/hitechcloudvn/hitechcloud-pki-sdk"}` vào `repositories`, rồi `composer require hitechcloud/pki-sdk:^0.1` |
 | Java 17+ | tải `hitechcloud-pki-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-pki:0.1.0` khi đã đăng) |
