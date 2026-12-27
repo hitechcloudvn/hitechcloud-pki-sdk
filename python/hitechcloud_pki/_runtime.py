@@ -21,7 +21,7 @@ DEFAULT_BASE_URL = "https://pki-repo.hitechcloud.vn"
 ENV_URL = "HITECHCLOUD_PKI_URL"
 ENV_KEY = "HITECHCLOUD_PKI_KEY"
 ENV_SECRET = "HITECHCLOUD_PKI_SECRET"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 USER_AGENT = f"hitechcloud-pki-python/{VERSION}"
 RETRYABLE_STATUS = frozenset({429, 502, 503, 504})
 
