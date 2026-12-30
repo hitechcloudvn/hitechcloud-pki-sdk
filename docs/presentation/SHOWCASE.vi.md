@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-pki-sdk-vi.pptx) · [PDF](hitechcloud-pki-s
 | --- | --- |
 | Chứng thư gốc được chuyền tay qua tệp đính kèm | Script cài đặt tải chuỗi chứng thư từ kho công khai |
 | Chứng thư đã thu hồi vẫn được chấp nhận | Chỉ một lời gọi là có dữ liệu OCSP hoặc CRL |
-| Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
 | Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Kho công khai có những gì

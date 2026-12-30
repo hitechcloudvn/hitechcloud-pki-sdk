@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-pki-sdk-en.pptx) · [PDF](hitechcloud-pki-sdk
 | --- | --- |
 | Root certificates are passed around as attachments | Your setup script downloads the chain from the repository |
 | A revoked certificate is still accepted | OCSP or CRL data is one method call away |
-| The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
 | Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## What the repository publishes
