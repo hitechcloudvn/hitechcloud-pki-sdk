@@ -1,31 +1,31 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Private PKI SDK: Fetch CA certificates, chains, CRLs and OCSP answers of your HiTechCloud private CA"></p>
 
-# HiTechCloud Private PKI — Public Repository SDK
+# HiTechCloud Private PKI SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Client libraries for the public repository of HiTechCloud Private PKI, where each customer CA publishes its certificates and revocation data. For developers who configure trust or check revocation. No key is needed. Creating and managing a CA is done in the portal, not here.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-pki-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-pki-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the repository publishes: CA certificates; Chain file; Revocation lists; OCSP; 11 generated clients; No API key to manage"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Get the chain → Verify the signature → Ask OCSP → Decide"></p>
+
+## At a glance
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-pki-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-pki-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Public, unauthenticated repository of each customer CA: root/issuing certificates, chain, CRLs and OCSP responder. CA management itself is portal/MCP only.
-
-Official SDKs for **HiTechCloud Private PKI — Public Repository** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 7 endpoints in 2 groups, all generated from one manifest so every language behaves the same.
-
-| | |
-|---|---|
+| Item | Value |
+| --- | --- |
 | API base URL | `https://pki-repo.hitechcloud.vn` |
 | Authentication | None (public endpoints) |
 | Portal (keys, settings) | <https://pki.hitechcloud.vn> |
 | Documentation | <https://developers.hitechcloud.vn/sdk> |
 | Laravel package | [hitechcloudvn/hitechcloud-pki-laravel](https://github.com/hitechcloudvn/hitechcloud-pki-laravel) |
-
-## Configuration
-
-| Environment variable | Meaning |
-|---|---|
-| `HITECHCLOUD_PKI_URL` | Base URL (default `https://pki-repo.hitechcloud.vn`) |
-
-Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
-
-> No key. {slug} is the 10-character tenant repository id ([a-z2-9]{10}) shown in the portal. Also served over plain http for AIA/CDP use.
 
 ## Install
 
@@ -52,7 +52,7 @@ Packages are built and attached to every [GitHub release](https://github.com/hit
 ```ts
 import { Pki } from "hitechcloud-pki";
 
-const client = new Pki({  });
+const client = new Pki();
 ```
 
 **Python**
@@ -89,6 +89,16 @@ final client = Pki(); // reads HITECHCLOUD_PKI_*
 
 Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
+## Configuration
+
+| Environment variable | Meaning |
+|---|---|
+| `HITECHCLOUD_PKI_URL` | Base URL (default `https://pki-repo.hitechcloud.vn`) |
+
+Every option can also be passed to the client constructor. Requests time out after 30 s. `429` responses are retried for every method and `502`/`503`/`504` or network errors only for idempotent requests (GET, or calls marked idempotent), up to 3 times, honouring `Retry-After` and otherwise using exponential backoff with jitter; a requested wait longer than 30 s is returned as an error instead.
+
+> No key is needed. `{slug}` is the 10-character repository ID shown in the portal. The repository is also served over plain HTTP for the AIA and CDP addresses inside certificates.
+
 ## Endpoints
 
 | Group | Method | Path | Description |
@@ -106,9 +116,10 @@ Call any other path with the generic `request` method of each client.
 ## Errors
 
 HTTP errors raise typed errors carrying `status`, the machine-readable `code` from the response body, `message`, `body` and headers: authentication (401), permission denied (403), not found (404), conflict (409), validation (400/422), rate limit (429, with `retryAfter`) and server errors (5xx). Network failures and timeouts raise a network error. The service returns errors as `{"error":"repo_not_found"} 404; plain 400/413 for malformed OCSP`.
+
 ## Limits
 
-Nginx limits: repository and OCSP zones with bursts of 40 and 20 per IP.
+Per IP: bursts of 40 requests to the repository and 20 to OCSP.
 
 ## Development
 
@@ -121,3 +132,7 @@ The SDKs are generated by `hitechcloud-sdk-generator` from [`sdk-manifest.json`]
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
